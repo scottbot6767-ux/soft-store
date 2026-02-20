@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOFT. — Only Soft Things</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF7F2;
+            --blush: #E8D5D0;
+            --rose: #C9A9A6;
+            --sage: #B5C4B1;
+            --cloud: #F0EDE8;
+            --charcoal: #2C2C2C;
+            --warm-gray: #8B847D;
+            --lavender: #D4D0E4;
+            --peach: #F2DDD4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        /* Cursor softness effect */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(201, 169, 166, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--charcoal);
+        }
+
+        .nav-logo span {
+            color: var(--rose);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rose);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-icon {
+            width: 22px;
+            height: 22px;
+            stroke: var(--charcoal);
+            stroke-width: 1.5;
+            fill: none;
+            cursor: pointer;
+            transition: stroke 0.3s;
+        }
+
+        .nav-icon:hover {
+            stroke: var(--rose);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 120px 4% 80px;
+            gap: 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--rose);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            line-height: 1;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .soft-word {
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-title .soft-word::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1em;
+            left: 0;
+            right: 0;
+            height: 0.3em;
+            background: var(--peach);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--warm-gray);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--rose);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(201, 169, 166, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--charcoal);
+            border: 1.5px solid var(--charcoal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .hero-image-container {
+            position: relative;
+            height: 80vh;
+            max-height: 700px;
+        }
+
+        .hero-image {
+            position: absolute;
+            border-radius: 200px 200px 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+        }
+
+        .hero-image.main {
+            width: 70%;
+            height: 90%;
+            right: 0;
+            top: 0;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-image.accent {
+            width: 45%;
+            height: 50%;
+            left: 0;
+            bottom: 5%;
+            border-radius: 20px;
+            animation: float 8s ease-in-out infinite 1s;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-tag {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite 0.5s;
+        }
+
+        .floating-tag.tag-1 {
+            top: 15%;
+            left: -5%;
+        }
+
+        .floating-tag.tag-2 {
+            bottom: 20%;
+            right: -5%;
+        }
+
+        .floating-tag svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Marquee */
+        .marquee {
+            background: var(--blush);
+            padding: 1.25rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: scroll 30s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--charcoal);
+            padding: 0 2.5rem;
+            font-style: italic;
+        }
+
+        .marquee-item .dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--rose);
+            border-radius: 50%;
+            margin: 0 2rem;
+            vertical-align: middle;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 120px 4%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--rose);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--charcoal);
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            position: relative;
+            aspect-ratio: 3/4;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-card:nth-child(1) { background: var(--sage); }
+        .category-card:nth-child(2) { background: var(--blush); }
+        .category-card:nth-child(3) { background: var(--lavender); }
+        .category-card:nth-child(4) { background: var(--peach); }
+        .category-card:nth-child(5) { background: var(--cloud); }
+        .category-card:nth-child(6) { background: var(--rose); }
+        .category-card:nth-child(7) { background: var(--sage); opacity: 0.8; }
+        .category-card:nth-child(8) { background: var(--blush); opacity: 0.9; }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s, opacity 0.6s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+            color: white;
+        }
+
+        .category-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .category-count {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Editorial Section */
+        .editorial {
+            padding: 120px 4%;
+            background: var(--cream);
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .editorial-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .editorial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .editorial-badge {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            background: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+
+        .editorial-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .editorial-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--warm-gray);
+            margin-bottom: 2rem;
+        }
+
+        .editorial-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--cloud);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--charcoal);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .feature-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--warm-gray);
+            margin: 0;
+        }
+
+        /* Featured Products */
+        .featured {
+            padding: 120px 4%;
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .featured .section-label {
+            color: var(--blush);
+        }
+
+        .featured .section-title {
+            color: white;
+        }
+
+        .featured .section-title em {
+            color: var(--blush);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-8px);
+        }
+
+        .product-image {
+            aspect-ratio: 1;
+            background: var(--cloud);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--rose);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--warm-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .product-price .original {
+            text-decoration: line-through;
+            color: var(--warm-gray);
+            margin-left: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Texture Banner */
+        .texture-banner {
+            padding: 100px 4%;
+            background: linear-gradient(135deg, var(--blush) 0%, var(--peach) 50%, var(--lavender) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .texture-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+
+        .texture-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .texture-banner p {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+        }
+
+        /* Values */
+        .values {
+            padding: 120px 4%;
+            background: white;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--cloud);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--blush);
+            transform: scale(1.1);
+        }
+
+        .value-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--charcoal);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: var(--warm-gray);
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 100px 4%;
+            background: var(--cloud);
+        }
+
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            color: var(--warm-gray);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--blush);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--rose);
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--rose);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 80px 4% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-top: 1.5rem;
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-logo span {
+            color: var(--rose);
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            color: var(--blush);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--rose);
+        }
+
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-image-container {
+                order: 1;
+                height: 50vh;
+                margin-bottom: 2rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .editorial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand p {
+                margin: 1.5rem auto 0;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .floating-tag {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">SOFT<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#categories">Shop</a></li>
+            <li><a href="#editorial">Story</a></li>
+            <li><a href="#featured">Featured</a></li>
+            <li><a href="#values">About</a></li>
+        </ul>
+        <div class="nav-actions">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Only Soft Things</p>
+            <h1 class="hero-title">
+                Life is<br>
+                <span class="soft-word">soft</span><em>er</em><br>
+                here.
+            </h1>
+            <p class="hero-subtitle">
+                A carefully curated collection of the world's softest things — 
+                for your home, your body, and your peace of mind.
+            </p>
+            <div class="hero-cta">
+                <a href="#categories" class="btn btn-primary">Explore Collection</a>
+                <a href="#editorial" class="btn btn-secondary">Our Story</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <div class="hero-image main">
+                <img src="https://images.unsplash.com/photo-1616627561839-074385245ff6?w=800&q=80" alt="Soft bedding">
+            </div>
+            <div class="hero-image accent">
+                <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=80" alt="Cozy throw">
+            </div>
+            <div class="floating-tag tag-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+                100% Natural
+            </div>
+            <div class="floating-tag tag-2">
+                ☁️ Cloud-Soft
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span class="marquee-item">Cashmere <span class="dot"></span> Organic Cotton <span class="dot"></span> Alpaca Wool <span class="dot"></span> Silk <span class="dot"></span> Bamboo <span class="dot"></span> Merino <span class="dot"></span> Linen <span class="dot"></span> Velvet</span>
+            <span class="marquee-item">Cashmere <span class="dot"></span> Organic Cotton <span class="dot"></span> Alpaca Wool <span class="dot"></span> Silk <span class="dot"></span> Bamboo <span class="dot"></span> Merino <span class="dot"></span> Linen <span class="dot"></span> Velvet</span>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <p class="section-label">Shop by Category</p>
+            <h2 class="section-title">Find your <em>softness</em></h2>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Furnishings">
+                <div class="category-content">
+                    <h3 class="category-name">Furnishings</h3>
+                    <p class="category-count">48 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Decor">
+                <div class="category-content">
+                    <h3 class="category-name">Decor</h3>
+                    <p class="category-count">72 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80" alt="Rugs">
+                <div class="category-content">
+                    <h3 class="category-name">Rugs</h3>
+                    <p class="category-count">36 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80" alt="Bedroom">
+                <div class="category-content">
+                    <h3 class="category-name">Bedroom</h3>
+                    <p class="category-count">64 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80" alt="Loungewear">
+                <div class="category-content">
+                    <h3 class="category-name">Loungewear</h3>
+                    <p class="category-count">52 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1617331721458-bd3bd3f9c7f8?w=600&q=80" alt="Intimates">
+                <div class="category-content">
+                    <h3 class="category-name">Intimates</h3>
+                    <p class="category-count">40 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Work & Wellness">
+                <div class="category-content">
+                    <h3 class="category-name">Work & Wellness</h3>
+                    <p class="category-count">28 pieces</p>
+                </div>
+            </div>
+            <div class="category-card animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=600&q=80" alt="Kids">
+                <div class="category-content">
+                    <h3 class="category-name">Kids</h3>
+                    <p class="category-count">56 pieces</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial -->
+    <section class="editorial" id="editorial">
+        <div class="editorial-grid">
+            <div class="editorial-image animate-on-scroll">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Our Story">
+                <span class="editorial-badge">EST. 2024</span>
+            </div>
+            <div class="editorial-content animate-on-scroll">
+                <h2>We believe in the <em>power of soft</em></h2>
+                <p>
+                    In a world that moves too fast and feels too hard, we created SOFT. as a refuge. 
+                    Every piece in our collection is chosen for one simple criterion: 
+                    does it make you want to touch it twice?
+                </p>
+                <p>
+                    From ethically-sourced cashmere to organic cotton that gets better with every wash, 
+                    we work directly with artisans who share our obsession with texture, quality, and comfort.
+                </p>
+                <div class="editorial-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Ethically Made</h4>
+                            <p>Fair wages, safe conditions</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Traceable</h4>
+                            <p>Know where it comes from</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Sustainable</h4>
+                            <p>Gentle on the planet</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Quality Promise</h4>
+                            <p>Made to last decades</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary">Read Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" id="featured">
+        <div class="section-header">
+            <p class="section-label">Editor's Picks</p>
+            <h2 class="section-title">The <em>softest</em> of them all</h2>
+        </div>
+        <div class="products-grid">
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1629949009765-40fc74c9ec21?w=600&q=80" alt="Cashmere Throw">
+                    <span class="product-tag">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Bedroom</p>
+                    <h3 class="product-name">Cloud Cashmere Throw</h3>
+                    <p class="product-price">$289</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=80" alt="Alpaca Pillow">
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Decor</p>
+                    <h3 class="product-name">Alpaca Lumbar Pillow</h3>
+                    <p class="product-price">$125</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Silk Robe">
+                    <span class="product-tag">New</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Loungewear</p>
+                    <h3 class="product-name">Mulberry Silk Robe</h3>
+                    <p class="product-price">$345 <span class="original">$420</span></p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80" alt="Wool Rug">
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Rugs</p>
+                    <h3 class="product-name">Hand-Knotted Wool Rug</h3>
+                    <p class="product-price">$890</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80" alt="Linen Set">
+                    <span class="product-tag">Limited</span>
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Bedroom</p>
+                    <h3 class="product-name">Stonewashed Linen Set</h3>
+                    <p class="product-price">$395</p>
+                </div>
+            </div>
+            <div class="product-card animate-on-scroll">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=600&q=80" alt="Kids Blanket">
+                </div>
+                <div class="product-info">
+                    <p class="product-category">Kids</p>
+                    <h3 class="product-name">Organic Cotton Baby Blanket</h3>
+                    <p class="product-price">$75</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Texture Banner -->
+    <section class="texture-banner">
+        <h2>Touch is <em>everything</em></h2>
+        <p>Free swatches with every order. Because softness should be felt, not just seen.</p>
+        <a href="#" class="btn btn-primary">Request Swatches</a>
+    </section>
+
+    <!-- Values -->
+    <section class="values" id="values">
+        <div class="section-header">
+            <p class="section-label">Why SOFT.</p>
+            <h2 class="section-title">What makes us <em>different</em></h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card animate-on-scroll">
+                <div class="value-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </div>
+                <h3>Curated With Care</h3>
+                <p>Every item is hand-selected by our team of texture obsessives. If it's not irresistibly soft, it doesn't make the cut.</p>
+            </div>
+            <div class="value-card animate-on-scroll">
+                <div class="value-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>Gets Softer With Time</h3>
+                <p>We choose materials that age beautifully. Your favorite throw in year five will be even better than day one.</p>
+            </div>
+            <div class="value-card animate-on-scroll">
+                <div class="value-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <h3>Free Returns, Always</h3>
+                <p>Softness is personal. If it doesn't feel right, send it back — no questions, no hassle, no time limits.</p>
+            </div>
+            <div class="value-card animate-on-scroll">
+                <div class="value-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                        <path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path>
+                    </svg>
+                </div>
+                <h3>Planet-Friendly</h3>
+                <p>Carbon-neutral shipping, recyclable packaging, and partnerships with regenerative farms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Stay soft</h2>
+            <p>New arrivals, care tips, and exclusive offers delivered to your inbox. (We keep it gentle — no spam.)</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">SOFT<span>.</span></div>
+                <p>Only soft things. For your home, your body, and your peace of mind.</p>
+                <div class="social-links">
+                    <a href="#">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="#">
+                        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#">
+                        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>SHOP</h4>
+                <ul>
+                    <li><a href="#">Furnishings</a></li>
+                    <li><a href="#">Decor</a></li>
+                    <li><a href="#">Rugs</a></li>
+                    <li><a href="#">Bedroom</a></li>
+                    <li><a href="#">Loungewear</a></li>
+                    <li><a href="#">Intimates</a></li>
+                    <li><a href="#">Work & Wellness</a></li>
+                    <li><a href="#">Kids</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ABOUT</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Makers</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>HELP</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Care Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SOFT. All rights reserved. Only soft things.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cursor glow effect
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0, mouseY = 0;
+        let glowX = 0, glowY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateGlow() {
+            glowX += (mouseX - glowX) * 0.1;
+            glowY += (mouseY - glowY) * 0.1;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            requestAnimationFrame(animateGlow);
+        }
+        animateGlow();
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(250, 247, 242, 0.95)';
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            } else {
+                nav.style.background = 'rgba(250, 247, 242, 0.85)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
